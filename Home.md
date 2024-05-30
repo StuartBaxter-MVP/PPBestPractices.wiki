@@ -1,102 +1,14 @@
-Table of Contents
-
-[Power Platform Development Basics 2](#_Toc167375047)
-
-[Publishers 2](#_Toc167375048)
-
-[Solutions 2](#_Toc167375049)
-
-[Environment Strategy / ALM 2](#_Toc167375050)
-
-[Environment Variables 4](#_Toc167375051)
-
-[Licencing 4](#_Toc167375052)
-
-[Dataverse v SharePoint 5](#_Toc167375053)
-
-[Database Design 5](#_Toc167375054)
-
-[1 to Many Relationships 5](#_Toc167375055)
-
-[Many to Many Relationships 5](#_Toc167375056)
-
-[Manual Intersect Relationships 6](#_Toc167375057)
-
-[Activity Tables 6](#_Toc167375058)
-
-[Security Best Practices 6](#_Toc167375059)
-
-[Environment Security Groups 6](#_Toc167375060)
-
-[App Security Groups 6](#_Toc167375061)
-
-[Canvas Apps 7](#_Toc167375062)
-
-[Model Driven Apps 7](#_Toc167375063)
-
-[Assigning Security Roles to Teams 7](#_Toc167375064)
-
-[Nesting security groups 7](#_Toc167375065)
-
-[App Development 7](#_Toc167375066)
-
-[Canvas App Development 7](#_Toc167375067)
-
-[Control naming conventions 7](#_Toc167375068)
-
-[App.Formulas v App.OnStart 10](#_Toc167375069)
-
-[Collections and Galleries 10](#_Toc167375070)
-
-[Patching v Forms 11](#_Toc167375071)
-
-[Accessibility 11](#_Toc167375072)
-
-[Components and Component Libraries 13](#_Toc167375073)
-
-[Model Driven App Development 14](#_Toc167375074)
-
-[Form design basics 14](#_Toc167375075)
-
-[View Design basics 14](#_Toc167375076)
-
-[Custom commands 14](#_Toc167375077)
-
-[Accessibility 14](#_Toc167375078)
-
-[Power Automate Best Practices 14](#_Toc167375079)
-
-[Naming Conventions 14](#_Toc167375080)
-
-[List Rows Actions 14](#_Toc167375081)
-
-[Using First() Expression to avoid Apply to each 14](#_Toc167375082)
-
-[Select Action v Apply to each v Do Until 14](#_Toc167375083)
-
-[Concurrency 14](#_Toc167375084)
-
-[Variables v Compose v Expressions 14](#_Toc167375085)
-
-[Conditions v Switches 14](#_Toc167375086)
-
-[Scope actions 14](#_Toc167375087)
-
-[Error Handling 14](#_Toc167375088)
-
-[Child Flows 14](#_Toc167375089)
-
 # Power Platform Development Basics
 
 ## Publishers
 
-Solution publishers allow you to specify who created the solution. All solutions should be created with a publisher of “Robiquity” using these values:
+Solution publishers allow you to specify who created the solution. You should always use a unique publisher, for example:
 
-- Display Name: Robiquity
-- Name: Robiquity
-- Description: Experts in Intelligent Automation and AI
-- Prefix: rbq
-- Choice Vale Prefix: 43244
+- Display Name: Stuart Baxter
+- Name: StuartBaxter
+- Description: Microsoft MVP - Business Appplications
+- Prefix: sbax
+- Choice Value Prefix: 16886 
 
 ## Solutions
 
@@ -174,7 +86,7 @@ It is worth noting that SharePoint can be customised to suit many business needs
 
 When designing your database, careful consideration should be given to the tables used, and the relationships between them. You should focus on minimising the number of instances of the same data being held.
 
-For example: Orders could hold the billing address for the customer but if a customer made 100 orders, there would be 100 instances of the same information being stored – this could be simplified by holding the address on the customer record, and creating a 1:N relationship between customer and order.
+For example: Orders could hold the billing address for the customer but if a customer made 100 orders, there would be 100 instances of the same information being stored – this could be simplified by holding the address on the customer record and creating a 1:N relationship between customer and order.
 
 Dataverse is the preferred data source for all Power Platform apps – therefore the advice below applies to Dataverse but could also be applied to most other data sources.
 
@@ -184,7 +96,7 @@ One to many relationships are useful where there is a parent record and multiple
 
 For example: one sports team has many players, or one account might have many contacts.
 
-Effective use of 1:N relationships will remove the need for having duplicate fields, and allows easy identification of which “customer” a record relates to.
+Effective use of 1:N relationships will remove the need for having duplicate fields and allows easy identification of which “customer” a record relates to.
 
 ### Many to Many Relationships
 
@@ -247,13 +159,11 @@ The preferred approach is to nest security role groups inside app groups, and in
 
 ## Canvas App Development
 
-### Control naming conventions
+### Control naming convention
 
 #### Screens
 
-Screen names should reflect the purpose of the screen, so that it’s easier to navigate through complex
-
-apps in PowerApps Studio.
+Screen names should reflect the purpose of the screen, so that it’s easier to navigate through complex apps in PowerApps Studio.
 
 What’s less obvious is that screen names are read aloud by screen readers, which are needed for users who have vision accessibility needs. Therefore, it’s imperative that you use plain language to name your screens, and that the names include spaces and no abbreviations. Also, we recommend that you end the name with the word “Screen,” so that the context is understood when the name is announced.
 
@@ -450,6 +360,8 @@ Further information on components and component libraries can be found at [Compo
 
 Forms should be kept simple, containing the minimal number of controls required to allow the user to do their job.
 
+If you need to customise an out of the box form, the recommendation is to create a copy of the form and make your updates there.
+
 Forms should consider “F pattern”. This means that the most important information is in the top left section of the form, and the least important is on the bottom right.
 
 Sections and tabs should be used to enhance the user experience and careful consideration should be given to the logical groupings of controls into sections and tabs. It should be easy to find the information that you are looking for, and not require navigating backwards and forwards between lots of sections and tabs.
@@ -460,9 +372,20 @@ Business rules or JavaScript can be used to shoe and hide sections based on cond
 
 If users are performing a linear journey through the form, you could employ a business process flow to allow quick progression thorough the journey.
 
+#### Form naming convention
+
+- Form Names should be camel case, prefixed with the name of the solution and suffixed by the type of form it is, if required enter additional information between the prefix and suffix to describe the purpose of the form (e.g. expenses_Main or expenses_AccountDetails_QuickView)
+- Tab labels should be sentencing case (e.g. Summary).
+- Tab names should be camelCase and suffixed with \_Tab (e.g. summary_Tab or customerDetails_Tab)
+- Section names should be all caps (e.g. ACCOUNT INFORMATION)
+- Section labels should be camel case and suffixed with \_Section (e.g. accounInformation_Section)
+- Avoid using duplicate labels across multiple sections, as this will cause confusion for users (especially those using screen readers)
+- Subgrid labels should be all caps (e.g. CONTACTS)
+- Subgrid names should be camel case and suffixed by \_Grid (e.g. contacts_Grid)
+
 ### View Design basics
 
-Views should have short, but descriptive names – for example “My Active Accounts” is clearly a view of active accounts belonging to the logged on user.
+Views should have short, but descriptive names – for example “My Active Accounts” is clearly a view of active accounts belonging to the logged-on user.
 
 The left most column in all views should be the primary name column for the record, this allows users to clearly tell which record they are looking at.
 
@@ -476,28 +399,167 @@ Recommended best practice is to apply the Power Apps Grid control – more info 
 
 Custom commands are buttons in the horizontal menu of a model driven app – OOTB examples are “New”, “Save”, etc.
 
-Previously, this type of customisation would require use of Ribbon Workbench (an external tool packaged as part of XRM Toolbox)
+Previously, this type of customisation would require use of Ribbon Workbench (an external tool packaged as part of XRM Toolbox) – this can now be achieved in make.powerapps.com
+
+Recommended best practice is to create custom commands using the below approach:
+
+[Customize the command bar - Power Apps | Microsoft Learn](https://learn.microsoft.com/en-us/power-apps/maker/model-driven-apps/use-command-designer#create-or-edit-modern-commands)
+
+There are some limitations to be aware of. Customisation (including hiding) of out of the box commands is not currently support – for these scenarios you should make use of Ribbon Workbench via XRM Toolbox to hide the command, and recreate it using make.powerapps.com
 
 ### Accessibility
 
+Model Driven Apps are assessable by design - however the following should be considered:
+
+- Naming of sections and controls consider that a screen reader might be used. Hiding of section labels will mean that the screen reader does not read the section label.
+- Logical tabbing order should be employed, by design, the selected control will move vertically through a section when pressing the tab key – always test your app to ensure that the tab order makes sense.
+- Column descriptions are a great tool to increase accessibility – these should not be left blank, with no exceptions.
+
 # Power Automate Best Practices
 
-## Naming Conventions
+## Naming Convention
+
+### Naming flows
+
+Flows should be prefixed by the solution name, followed by the type of trigger, followed by a summary of the actions undertaken, separated by “|” for example:
+
+- Expenses App | Daily Recurrence | Send reminders for draft expenses
+
+In the case of child flows, you should follow the same convention, but prefix with “child_”
+
+- child_Expenses App | When a user does not have a manager | Send expenses to department head and notify HR that user does not have a manager
+
+### Naming Actions
+
+Actions should always be renamed to describe what the action is doing, to minimise confusion, remove spaces and suffix a description of the actions purpose on the OOTB name.
+
+For example:
+
+A list rows that finds all active accounts could be renamed as “ListRows_GetAllActiveAccounts”
 
 ## List Rows Actions
 
-## Using First() Expression to avoid Apply to each
+When using list rows, make every effort to minimise the number of rows returned, and the number of columns within those rows.
 
-## Select Action v Apply to each v Do Until
+Select columns allows you to return only a subset of columns, make use of this feature to reduce the size of the response object.
+
+Filter rows allows you to specify which rows should be returned using ODATA, where possible avoid queries with no filters, as this will return all rows in your table.
+
+Row Count allows you to limit the number of rows to a maximum of a defined number (e.g. 100 will return 100 rows, if the table only contains 74, it will return all 74 rows)
+
+## Using First() Expression to avoid unnecessary Apply to each
+
+Commonly when finding a record by anything other than the GUID, you would use list rows and enter a filter (e.g. name e.g. 'John Smith Ltd’), and a row count of 1.
+
+You can then use a first expression to get details from the one account that is returned
+
+e.g. first(outputs('ListRows-GetJohnSmithLtd')?\['body/value'\]) would return the entire account (all columns)
+
+You can refine this query further to return a specific column within the account object by adding this to the end of the query.
+
+e.g. first(outputs('ListRowsGetJohnSmithLtd')?\['body/value'\])?\['accountnumber'\] would return the account number only from the account returned by your list rows
+
+## Select Action v Apply to each for creating arrays
+
+The select action allows you to work with arrays and create new arrays using details from the source array.
+
+For example, if you wanted to create an array of account number and name separated by a hyphen, you could list all accounts, returning account number and name, then use an apply to each, containing an append to array variable.
+
+The same could be achieved in a single API call by using a select action:
+
+From: outputs('ListRows-GetJohnSmithLtd')?\['body/value'\]
+
+Map:
+
+Left column: AccountDetails
+
+Right Column: concat(item()?\['accountnumber'\],' - ',item()?\['name'\])
+
+The returned array would look like this:
+
+\[
+
+&nbsp; {
+
+&nbsp;   "AccountDetails": "JS-123456 - John Smith ltd"
+
+&nbsp; }
+
+\]
+
+You can use any expression in the right column of “Map”, which allows for calculations, if statements, and any other type of logic you can imagine.
 
 ## Concurrency
 
+### Flow run concurrency
+
+Flow run concurrency allows you to control how many runs of a flow will trigger at the same time. For example: if you have a flow that takes over an hour, running on an hourly basis, you could set the concurrency to 1. This would mean that the run due to start at 10am would only begin after the run that started at 9am. The 10am run would show a status of “queued”.
+
+### Apply to each concurrency
+
+Concurrency on apply to each allows you to process multiple actions in parallel. For example: if you have a recurring flow that lists 200 rows, performs some logic then updates a different row based on the outcome, without concurrency, the steps inside the apply to each would be performed one after the other. Applying concurrency of 50 means that the first 50 are processed, then the following 50, and so on. The result is that 200 sets of actions could be performed in 4 iterations of the loop (as opposed to 200)
+
+When setting variables in an apply to each, concurrency should be set to one, to avoid the variable being updated by several iterations at the same time, potentially causing incorrect values to be used.
+
 ## Variables v Compose v Expressions
+
+Variables can be set and reset as many times as you want within a flow. Compose actins can store a value for the duration of a flow, based on logic chosen by the maker, but can only hold one value for the duration of the flow.
+
+Recommended practice is to use compose actions if a value is set only once and used in multiple places (one compose action v two actions to initialise a variable, then set it later to a static value)
+
+If the output is only used once within your flow, consider skipping use of a compose or variable entirely and simply enter the expression into the required field on your flow. Consider the following example:
+
+Variable:
+
+- Initialise variable: AccountNameAndNumber
+- Set Variable: first(outputs('ListRows-GetJohnSmithLtd')?\['body/value'\]?\[‘accountnumber’\]
+- Send an email V2 action, with subject: variables('AccountNameandNumber')
+
+Compose Action:
+
+Compose: first(outputs('ListRows-GetJohnSmithLtd')?\['body/value'\]?\[‘accountnumber’\]
+
+Send an email V2 action, with subject: outputs('Compose-ConcatNameAndAccountNumber')
+
+Expression directly in subject field on send an email V2: first(outputs('ListRows-GetJohnSmithLtd')?\['body/value'\]?\[‘accountnumber’\]
+
+The outcome is the same in all three scenarios, but setting a variable would use 3 actions, and populating in a compose action would use two. Entering the expression directly into the field will reduce the number of actions in your flow, and in turn reduce run times.
 
 ## Conditions v Switches
 
+A condition allows you to define one or more conditions that will return true or false. Switches allow you to check the value of a field, and take different actions based on the value (e.g. if Name is John, do X, if name if Pete, do Y, if name is Sam, do Z)
+
+Best practice is to avoid using nested if statements as this can create a pyramid effect in your flow.
+
+Where possible, use switch if the condition has more than one possible outcome – if you need to check multiple conditions and have more than one outcome, consider using a series of conditions, and effective use of terminate to stop the flow at the correct points – this is known as guard conditions, the concept is explained in [this article](https://jonasr.app/flow-guards/)
+
+Using guard conditions will result in an easy to read, and easy to maintain flow.
+
 ## Scope actions
+
+The scope action supports encapsulation of actions into logical groupings.
+
+For example: you might have a flow with hundreds of actions, using scopes allows you to group the actions such as “Get Data”, “Process Data”, “Send chasers”.
+
+The result is a flow that is easier to read, and using descriptive names on your scope Actions could make your flow easier to maintain.
+
+When one action in a scope fails, the entire scope will fail, this can be useful in error handling scenarios.
 
 ## Error Handling
 
+Code first developers often make use of the try-catch approach when dealing with error handling, this can be achieved in cloud flows using scope actions and run after (more info on run after can be found at [Configure run after option - Training | Microsoft Learn](https://learn.microsoft.com/en-us/training/modules/error-handling/2-configure-run-after))
+
+- “Scope One” contains the actions you are trying to do (“try”)
+- “Scope two” contains your error handling and is set to run after “Scope One” fails or times out (i.e. not if it succeeds, or is skipped) you could send an email to a support team, or post a message in a teams chat or channel, the actions in the catch scope will vary from project to project, but the overall theme is the same – telling someone that a business critical flow has not successfully completed so they can take the necessary action to ensure business continuity.
+
 ## Child Flows
+
+Child flows allow you to reuse logic in multiple other flows. They are called from one or more “parent flows” and accept inputs, returning outputs.
+
+A common use case for child flows is sending of emails with a specific format, or performing a complex calculation that is used in several flows.
+
+Child flows have a manual trigger (with optional inputs) and should end with a respond to app or flow action (to provide an output to the parent flow).
+
+An example child flow might accept a date of birth as an input, calculate age of the person in years and months based on today’s date, and return this value in a defined format to a parent app or flow.
+
+Further information about child flows can be found at [Create child Flows - Power Automate | Microsoft Learn](https://learn.microsoft.com/en-us/power-automate/create-child-flows)
